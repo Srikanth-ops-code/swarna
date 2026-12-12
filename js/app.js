@@ -180,7 +180,7 @@ function homePage() {
   const noticeHidden = store.get('noticeHidden', false);
   view().innerHTML = `
   <header class="page-head gradient" style="--c:#5b2a86"><h1>${greeting()}</h1></header>
-  ${noticeHidden ? '' : `<div class="notice"><span>🎧 Log in to Spotify in this browser to hear <b>full songs</b>. Without a Spotify login, the player plays 30-second previews.</span><button class="icon-btn" id="hide-notice" aria-label="Dismiss">✕</button></div>`}
+  ${noticeHidden ? '' : `<div class="notice"><span>🎧 Songs play through Spotify's own embedded player. Spotify members hear full songs; everyone else hears 30-second previews. Swara never asks for any password.</span><button class="icon-btn" id="hide-notice" aria-label="Dismiss">✕</button></div>`}
   <section class="quick-grid">
     ${quick.map(it => `<button class="quick" data-play="${esc(it.uri)}" style="--c:${esc(it.color)}"><span class="quick-icon">${esc(CATALOG.find(c => c.id === it.category).icon)}</span><span class="quick-title">${esc(titleOf(it))}</span><span class="play-fab small">▶</span></button>`).join('')}
   </section>
